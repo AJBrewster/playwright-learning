@@ -44,10 +44,11 @@ export default defineConfig({
       use: { ...devices['Desktop Firefox'] },
     },
 
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
+    /* WebKit runs on CI only by default: macOS 14 is stuck on a frozen WebKit
+     * build that current Playwright can't drive. Set WEBKIT=1 to run it locally. */
+    ...(process.env.CI || process.env.WEBKIT
+      ? [{ name: 'webkit', use: { ...devices['Desktop Safari'] } }]
+      : []),
 
     /* Test against mobile viewports. */
     // {
